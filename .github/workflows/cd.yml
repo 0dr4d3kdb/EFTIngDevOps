@@ -1,0 +1,55 @@
+name: CD - Deploy a EKS
+
+on:
+  workflow_run:
+    workflows: [ "CI/CD Microservicios EFT" ]
+    types: [ completed ]
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Despliegue a Kubernetes (producción simulada)
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar credenciales AWS
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Actualizar kubeconfig (EKS)
+        run: aws eks update-kubeconfig --name ${{ vars.EKS_CLUSTER_NAME }} --region ${{ vars.AWS_REGION }}
+
+      - name: Aplicar manifiestos
+        run: |
+          kubectl apply -f k8s/namespace.yaml
+          kubectl apply -f k8s/catalog.yaml -n microservices-demo
+          kubectl apply -f k8s/orders.yaml -n microservices-demo
+          kubectl apply -f k8s/istio/gateway.yaml
+          kubectl apply -f k8s/istio/virtualservice.yaml
+          kubectl apply -f k8s/istio/peer-authentication.yaml
+
+      - name: Actualizar imágenes desplegadas
+        run: |
+          SHA="${{ github.event.workflow_run.head_sha || github.sha }}"
+          kubectl -n microservices-demo set image deployment/catalog catalog=${{ secrets.DOCKERHUB_USER }}/catalog-service:$SHA
+          kubectl -n microservices-demo set image deployment/orders orders=${{ secrets.DOCKERHUB_USER }}/orders-service:$SHA
+          kubectl -n microservices-demo rollout status deployment/catalog --timeout=180s
+          kubectl -n microservices-demo rollout status deployment/orders --timeout=180s
+
+      - name: Prueba de aceptación (smoke)
+        run: |
+          chmod +x scripts/smoke.sh
+          ./scripts/smoke.sh "${{ vars.APP_URL }}"

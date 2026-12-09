@@ -1,0 +1,7 @@
+# CODEOWNERS: revisores obligatorios por área.
+*       @0dr4d3kdb
+
+/.github/            @0dr4d3kdb
+/k8s/                @0dr4d3kdb
+/catalog/            @0dr4d3kdb
+/orders/             @0dr4d3kdb

@@ -1,0 +1,18 @@
+# Imagen dedicada para ejecutar las pruebas unitarias DENTRO de un contenedor.
+# Se usa en el pipeline (docker build -f Dockerfile.test / docker run) y localmente.
+FROM python:3.13-slim
+
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt pytest pytest-cov
+
+COPY catalog ./catalog
+COPY orders ./orders
+COPY tests ./tests
+
+# Falla si la cobertura baja de 80%
+CMD ["python", "-m", "pytest", "tests/", "-v", \
+     "--cov=catalog", "--cov=orders", \
+     "--cov-report=term-missing", "--cov-report=xml:coverage.xml", \
+     "--cov-fail-under=80"]

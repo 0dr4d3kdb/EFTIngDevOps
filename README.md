@@ -1,0 +1,90 @@
+# EFT DOY0101 — Ingeniería DevOps
+
+**Evaluación Final Transversal** — automatización del ciclo de vida de una aplicación de microservicios con prácticas DevOps.
+
+Microservicios **Python / FastAPI**:
+- **catalog** (`:8002`): consulta de productos.
+- **orders** (`:8001`): gestión de pedidos (consume `catalog`).
+
+## Arquitectura
+
+```
+Navegador / curl
+      │
+      ▼
+ Istio Ingress Gateway (EKS)
+      ├── /products ──► catalog (2 réplicas) ──┐
+      └── /orders   ──► orders   (2 réplicas) ─┴─► catalog
+```
+
+- **CI/CD**: GitHub Actions (tests, cobertura 80%, SonarCloud, Snyk, Gitleaks, Trivy, Docker Hub).
+- **Contenedores**: imágenes multi-stage non-root publicadas en Docker Hub.
+- **Orquestación**: Amazon EKS + Istio (mTLS) + Kiali.
+- **Observabilidad**: CloudWatch Container Insights + Prometheus/Kiali.
+
+## Estructura
+
+```
+EFTIngDevOps/
+├── .github/                 # CI/CD, Dependabot, CODEOWNERS, plantilla PR
+├── catalog/                 # microservicio de productos + Dockerfile
+├── orders/                  # microservicio de pedidos + Dockerfile
+├── tests/                   # pruebas pytest
+├── k8s/                     # EKS (cluster-lab), deployments, services, Istio
+├── monitoring/              # dashboard CloudWatch
+├── scripts/                 # smoke test (prueba de aceptación)
+├── docs/                    # branching, contribución, evidencias, presentación
+├── compose.yaml             # app + healthchecks + límites
+├── Dockerfile.test          # pruebas dentro de contenedor
+└── requirements.txt
+```
+
+## Ejecución local
+
+```bash
+# Pruebas + cobertura
+pip install -r requirements.txt pytest pytest-cov
+python -m pytest tests/ -v --cov=catalog --cov=orders --cov-fail-under=80
+
+# Pruebas dentro del contenedor
+docker build -f Dockerfile.test -t eft-tests .
+docker run --rm eft-tests
+
+# App completa
+docker compose up -d --build --wait
+curl http://localhost:8002/products
+curl "http://localhost:8001/orders?product_id=p1&quantity=2"
+```
+
+## Despliegue en EKS
+
+```bash
+aws sts get-caller-identity
+eksctl create cluster -f k8s/cluster-lab.yaml
+aws eks update-kubeconfig --name eft-cluster --region us-east-1
+
+istioctl install --set profile=demo -y
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/catalog.yaml -n microservices-demo
+kubectl apply -f k8s/orders.yaml  -n microservices-demo
+kubectl apply -f k8s/istio/gateway.yaml
+kubectl apply -f k8s/istio/virtualservice.yaml
+kubectl apply -f k8s/istio/peer-authentication.yaml
+kubectl apply -f k8s/kiali-lb.yaml
+
+kubectl -n microservices-demo get pods,svc
+```
+
+> Reemplaza el ARN de `k8s/cluster-lab.yaml` si tu cuenta de laboratorio cambia.
+
+## Documentación
+
+- [`docs/BRANCHING.md`](docs/BRANCHING.md) — modelos de ramificación y flujo (IE1/IE3/IE5)
+- [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — commits, PRs y calidad
+- [`docs/EVIDENCIAS.md`](docs/EVIDENCIAS.md) — mapa de evidencias por indicador
+- [`docs/PRESENTACION.md`](docs/PRESENTACION.md) — guion y banco de preguntas
+
+## Secrets del repositorio
+
+`DOCKERHUB_USER`, `DOCKERHUB_TOKEN`, `SONAR_TOKEN`, `SNYK_TOKEN`, y (opcional) `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`.
+Variables: `SONAR_PROJECT_KEY`, `SONAR_ORG`, `AWS_REGION`, `EKS_CLUSTER_NAME`, `APP_URL`.

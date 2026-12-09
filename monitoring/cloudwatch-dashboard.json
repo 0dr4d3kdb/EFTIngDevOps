@@ -1,0 +1,53 @@
+{
+  "widgets": [
+    {
+      "type": "metric",
+      "x": 0, "y": 0, "width": 12, "height": 6,
+      "properties": {
+        "title": "CPU / Memoria del nodo (Container Insights)",
+        "region": "us-east-1",
+        "metrics": [
+          [ "ContainerInsights", "node_cpu_utilization", "ClusterName", "eft-cluster" ],
+          [ ".", "node_memory_utilization", ".", "." ]
+        ],
+        "view": "timeSeries", "stacked": false, "period": 60, "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 12, "y": 0, "width": 12, "height": 6,
+      "properties": {
+        "title": "CPU / Memoria pods (catalog + orders)",
+        "region": "us-east-1",
+        "metrics": [
+          [ "ContainerInsights", "pod_cpu_utilization", "ClusterName", "eft-cluster", "Namespace", "microservices-demo" ],
+          [ ".", "pod_memory_utilization", ".", ".", ".", "." ]
+        ],
+        "view": "timeSeries", "stacked": false, "period": 60, "stat": "Average"
+      }
+    },
+    {
+      "type": "metric",
+      "x": 0, "y": 6, "width": 12, "height": 6,
+      "properties": {
+        "title": "Estado de pods (ready/running)",
+        "region": "us-east-1",
+        "metrics": [
+          [ "ContainerInsights", "pod_status_ready", "ClusterName", "eft-cluster", "Namespace", "microservices-demo" ],
+          [ ".", "pod_status_running", ".", ".", ".", "." ]
+        ],
+        "view": "timeSeries", "period": 60, "stat": "Average"
+      }
+    },
+    {
+      "type": "log",
+      "x": 12, "y": 6, "width": 12, "height": 6,
+      "properties": {
+        "title": "Logs de la app (CloudWatch Logs)",
+        "region": "us-east-1",
+        "query": "SOURCE '/aws/containerinsights/eft-cluster/application' | fields @timestamp, log | filter kubernetes.namespace_name = 'microservices-demo' | sort @timestamp desc | limit 50",
+        "view": "table"
+      }
+    }
+  ]
+}
