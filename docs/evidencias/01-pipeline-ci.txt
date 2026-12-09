@@ -1,0 +1,29 @@
+# Evidencia del pipeline (GitHub Actions)
+
+Repositorio: https://github.com/0dr4d3kdb/EFTIngDevOps
+
+## Run en `main` (push) — 2026-12-09
+
+https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48232609905
+
+| Job | Resultado |
+|---|---|
+| Pruebas y cobertura (80%) | success |
+| Pruebas unitarias dentro del contenedor | success |
+| Seguridad (Snyk + Gitleaks) | failure (falta SNYK_TOKEN) |
+| Calidad (SonarCloud, Quality Gate) | failure (falta SONAR_TOKEN) |
+| Build, escaneo y publicación en Docker Hub | skipped (depende de los anteriores) |
+
+## Run en `develop` (push) — 2026-12-09
+
+https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48232616645
+
+Mismo resultado: pruebas OK, Snyk/Sonar fallan por secretos ausentes.
+
+## Estado esperado tras cargar los secretos
+
+Todos los jobs en verde y publicación de imágenes en Docker Hub
+(`0dr4d3kdb/catalog-service` y `0dr4d3kdb/orders-service`) con tag SHA.
+
+> Pendiente: cargar `SONAR_TOKEN` y `SNYK_TOKEN` en
+> Settings → Secrets and variables → Actions.

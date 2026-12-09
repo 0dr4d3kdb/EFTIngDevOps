@@ -30,11 +30,19 @@ Este documento cruza cada indicador de logro del EFT con la evidencia concreta e
 
 ## Capturas a adjuntar (carpeta `docs/evidencias/`)
 
+Evidencia en texto ya capturada (ver `docs/evidencias/README.md`):
+
+- [x] `01-pipeline-ci.txt` — corridas de GitHub Actions
+- [x] `02-cobertura.txt` — pytest-cov sobre 80%
+- [x] `03-kubernetes.txt` — pods 2/2, servicios, Istio y LoadBalancers
+- [x] `04-aceptacion-smoke.txt` — smoke test contra el ingress
+- [x] `05-cloudwatch.txt` — addon, log groups y dashboard
+- [x] `06-git-log.txt` — historial de ramas
+
+Capturas de pantalla complementarias:
+
 - [ ] `01-github-actions-pipeline.png`
-- [ ] `02-jacoco-coverage.png` (pytest-cov / reporte)
 - [ ] `03-dockerhub-imagenes.png`
-- [ ] `04-kubectl-pods-2-2.png`
 - [ ] `05-loadbalancer-http200.png`
 - [ ] `06-kiali-grafo-mtls.png`
 - [ ] `07-cloudwatch-cpu-memoria.png`
-- [ ] `08-git-log-graph.png`
