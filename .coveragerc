@@ -1,10 +1,9 @@
 [run]
 relative_files = True
-source =
-    catalog
-    orders
 
 [report]
 omit =
     tests/*
+    .venv/*
+    venv/*
     */__pycache__/*

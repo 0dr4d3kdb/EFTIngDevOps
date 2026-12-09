@@ -33,7 +33,7 @@ jobs:
       - name: Ejecutar pruebas con cobertura
         run: |
           python -m pytest tests/ -v \
-            --cov=catalog --cov=orders \
+            --cov=. \
             --cov-report=xml:coverage.xml \
             --cov-report=html \
             --cov-fail-under=80
