@@ -34,7 +34,15 @@ def create_order(product_id: str, quantity: int = Query(default=1, ge=1)):
         raise HTTPException(status_code=503, detail="Catalogo no disponible")
 
     product = response.json()
-    if not isinstance(product, dict) or "name" not in product or "price" not in product:
+    price = product.get("price") if isinstance(product, dict) else None
+    name = product.get("name") if isinstance(product, dict) else None
+    if (
+        not isinstance(name, str)
+        or not name.strip()
+        or not isinstance(price, (int, float))
+        or isinstance(price, bool)
+        or price < 0
+    ):
         raise HTTPException(status_code=502, detail="Respuesta invalida del catalogo")
 
     order = {
