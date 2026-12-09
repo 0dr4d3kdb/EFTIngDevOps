@@ -16,3 +16,12 @@ def test_producto_existente():
 def test_producto_inexistente():
     response = client.get("/products/no-existe")
     assert response.status_code == 404
+
+def test_stock_producto_existente():
+    response = client.get("/products/p1/stock")
+    assert response.status_code == 200
+    assert response.json()["stock"] == 10
+
+def test_stock_producto_inexistente():
+    response = client.get("/products/no-existe/stock")
+    assert response.status_code == 404
