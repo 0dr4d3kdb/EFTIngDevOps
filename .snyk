@@ -1,0 +1,12 @@
+# Política de Snyk: excepciones documentadas.
+# Formato: https://docs.snyk.io/managing-risk/ignore-issues/ignore-issues-with-a-snyk-policy
+version: v1.25.0
+ignore:
+  SNYK-PYTHON-HTTPX-23352778:
+    - '*':
+        reason: >-
+          Sin version corregida publicada por el upstream (el fix solo esta en
+          master). httpx se usa unicamente para llamadas internas al servicio
+          catalog dentro del cluster. Riesgo aceptado con revision obligatoria.
+        expires: 2027-03-31T00:00:00.000Z
+        created: 2026-12-09T00:00:00.000Z

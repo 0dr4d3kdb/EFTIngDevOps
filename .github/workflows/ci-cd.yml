@@ -31,11 +31,9 @@ jobs:
           python -m pip install pytest pytest-cov
 
       - name: Ejecutar pruebas con cobertura
-        env:
-          COVERAGE_RUN_RELATIVE_FILES: "true"
         run: |
           python -m pytest tests/ -v \
-            --cov=catalog --cov=orders \
+            --cov=. \
             --cov-report=xml:coverage.xml \
             --cov-report=html \
             --cov-fail-under=80
@@ -90,10 +88,48 @@ jobs:
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         run: |
+          set +e
           snyk test \
             --file=requirements.txt \
             --package-manager=pip \
-            --severity-threshold=high
+            --severity-threshold=high \
+            --json-file-output=snyk.json > snyk.txt 2>&1
+          code=$?
+          if [ -f snyk.json ]; then
+            python - <<'PY'
+          import json
+          try:
+              d = json.load(open("snyk.json"))
+          except Exception as exc:
+              print(f"::error::No se pudo leer snyk.json: {exc}")
+              raise SystemExit(0)
+          vulns = d.get("vulnerabilities") or []
+          print(f"Vulnerabilidades detectadas: {len(vulns)}")
+          for v in vulns[:25]:
+              pkg = v.get("packageName", "?")
+              ver = v.get("version", "?")
+              sev = v.get("severity", "?")
+              vid = v.get("id", "?")
+              title = (v.get("title") or "").replace("\n", " ")
+              print(f"::error file=requirements.txt,line=1,title=Snyk {sev} {pkg}@{ver}::{vid} | {title}")
+          PY
+            else
+              echo "::error file=requirements.txt,line=1,title=Snyk sin JSON::Snyk no genero snyk.json; revisar autenticacion o red"
+              tail -n 40 snyk.txt
+            fi
+            echo "=== salida de Snyk ==="
+            tail -n 40 snyk.txt
+            exit $code
+
+      - name: Guardar reporte de Snyk
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snyk-report
+          path: |
+            snyk.json
+            snyk.txt
+          if-no-files-found: ignore
 
       - name: Escaneo de secretos con Gitleaks
         uses: gitleaks/gitleaks-action@v2
