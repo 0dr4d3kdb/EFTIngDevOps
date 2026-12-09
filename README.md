@@ -81,6 +81,9 @@ kubectl -n microservices-demo get pods,svc
 
 - [`docs/BRANCHING.md`](docs/BRANCHING.md) — modelos de ramificación y flujo (IE1/IE3/IE5)
 - [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) — commits, PRs y calidad
+- [`docs/SEGURIDAD.md`](docs/SEGURIDAD.md) — herramientas, políticas y aceptación de riesgo
+- [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) — fallos encontrados y soluciones
+- [`docs/DESPLIEGUE.md`](docs/DESPLIEGUE.md) — entorno desplegado, URLs y reconexión
 - [`docs/EVIDENCIAS.md`](docs/EVIDENCIAS.md) — mapa de evidencias por indicador
 - [`docs/PRESENTACION.md`](docs/PRESENTACION.md) — guion y banco de preguntas
 
