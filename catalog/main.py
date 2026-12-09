@@ -16,6 +16,12 @@ PRODUCTS = {
     "p3": {"name": "Monitor", "price": 189990},
 }
 
+STOCK = {
+    "p1": 10,
+    "p2": 5,
+    "p3": 2,
+}
+
 
 @app.get("/products")
 def list_products():
@@ -28,6 +34,12 @@ def get_product(product_id: str):
     if product is None:
         raise HTTPException(status_code=404, detail="Producto no encontrado")
     return {"id": product_id, **product}
+
+@app.get("/products/{product_id}/stock")
+def get_stock(product_id: str):
+    if product_id not in PRODUCTS:
+        raise HTTPException(status_code=404, detail="Producto no encontrado")
+    return {"id": product_id, "stock": STOCK.get(product_id, 0)}
 
 @app.get("/health")
 def health():
