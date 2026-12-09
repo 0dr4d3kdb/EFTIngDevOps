@@ -1,5 +1,7 @@
 import os
+import re
 from itertools import count
+from urllib.parse import quote
 
 import httpx
 from fastapi import FastAPI, HTTPException
@@ -23,8 +25,15 @@ order_ids = count(1)
 
 @app.post("/orders")
 def create_order(product_id: str, quantity: int = Query(default=1, ge=1)):
+    # Valida el identificador contra una lista blanca y lo codifica para evitar
+    # inyeccion de rutas / SSRF al construir la URL del catalogo.
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", product_id):
+        raise HTTPException(status_code=400, detail="product_id invalido")
+
     try:
-        response = httpx.get(f"{CATALOG_URL}/products/{product_id}", timeout=3)
+        response = httpx.get(
+            f"{CATALOG_URL}/products/{quote(product_id, safe='')}", timeout=3
+        )
     except httpx.HTTPError:
         raise HTTPException(status_code=503, detail="Catalogo no disponible")
 

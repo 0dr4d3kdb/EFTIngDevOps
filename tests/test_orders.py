@@ -30,6 +30,12 @@ def test_cantidad_invalida():
     )
     assert response.status_code == 422
 
+def test_product_id_invalido():
+    response = client.post(
+        "/orders?product_id=..%2Fadmin&quantity=1"
+    )
+    assert response.status_code == 400
+
 def test_catalogo_payload_invalido():
     mock_response = Mock()
     mock_response.status_code = 200
