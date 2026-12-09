@@ -25,3 +25,13 @@ def test_stock_producto_existente():
 def test_stock_producto_inexistente():
     response = client.get("/products/no-existe/stock")
     assert response.status_code == 404
+
+def test_stock_bajo_por_defecto():
+    response = client.get("/stock/bajo")
+    assert response.status_code == 200
+    assert {item["id"] for item in response.json()} == {"p2", "p3"}
+
+def test_stock_bajo_con_umbral():
+    response = client.get("/stock/bajo?umbral=2")
+    assert response.status_code == 200
+    assert response.json() == [{"id": "p3", "stock": 2}]
