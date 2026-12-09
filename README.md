@@ -13,8 +13,8 @@ Navegador / curl
       │
       ▼
  Istio Ingress Gateway (EKS)
-      ├── /products ──► catalog (2 réplicas) ──┐
-      └── /orders   ──► orders   (2 réplicas) ─┴─► catalog
+      ├── /products ──► catalog (2 réplicas)
+      └── /orders   ──► orders   (1 réplica, estado en memoria) ──► catalog
 ```
 
 - **CI/CD**: GitHub Actions (tests, cobertura 80%, SonarCloud, Snyk, Gitleaks, Trivy, Docker Hub).
