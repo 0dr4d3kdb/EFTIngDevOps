@@ -1,23 +1,26 @@
-﻿* 204bfc5 ci: relanza pipeline para validar secretos
-| *   faec0d5 merge: integra evidencias en main
-| |\  
-| |/  
-|/|   
-* | afee5df docs: agrega evidencias de ejecucion del despliegue
-* | 6842276 merge: sincroniza main en develop
+*   1c5d21b merge: actualiza evidencias
+|\  
+| * ad33e7b docs: regenera evidencias en UTF-8
+| * 204bfc5 ci: relanza pipeline para validar secretos
+* | faec0d5 merge: integra evidencias en main
 |\| 
-| * 076dc2d docs: aclara topologia de replicas en EKS
-| *   feaf995 merge: integra develop en main (release v1.0.0)
+| * afee5df docs: agrega evidencias de ejecucion del despliegue
+| *   6842276 merge: sincroniza main en develop
 | |\  
 | |/  
 |/|   
-* |   9056886 merge: integra feature de stock de productos
+* | 076dc2d docs: aclara topologia de replicas en EKS
+* | feaf995 merge: integra develop en main (release v1.0.0)
+|\| 
+| *   9056886 merge: integra feature de stock de productos
+| |\  
+| | * b5d0b1d feat(catalog): agrega endpoint de stock por producto
+| * | c38a313 chore(security): usuario numerico en Dockerfiles y orders con 1 replica
+| |/  
+* |   ad62b43 merge: integra hotfix de payload del catalogo
 |\ \  
-| * | b5d0b1d feat(catalog): agrega endpoint de stock por producto
-* | | c38a313 chore(security): usuario numerico en Dockerfiles y orders con 1 replica
-|/ /  
-| * ad62b43 merge: integra hotfix de payload del catalogo
-|/| 
+| |/  
+|/|   
 | * b7de82b fix(orders): maneja payload invalido del catalogo (502)
 |/  
 * f728aa2 chore: estructura inicial del proyecto EFT (microservicios catalog y orders)
