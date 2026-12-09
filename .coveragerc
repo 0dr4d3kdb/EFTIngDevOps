@@ -1,0 +1,10 @@
+[run]
+relative_files = True
+source =
+    catalog
+    orders
+
+[report]
+omit =
+    tests/*
+    */__pycache__/*
