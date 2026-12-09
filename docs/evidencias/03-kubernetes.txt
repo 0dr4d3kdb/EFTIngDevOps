@@ -1,21 +1,41 @@
-NAME                             STATUS   ROLES    AGE   VERSION               INTERNAL-IP      EXTERNAL-IP     OS-IMAGE         KERNEL-VERSION                  CONTAINER-RUNTIME
-ip-192-168-3-186.ec2.internal    Ready    <none>   27m   v1.32.9-eks-ecaa3a6   192.168.3.186    13.220.154.12   Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
-ip-192-168-34-156.ec2.internal   Ready    <none>   27m   v1.32.9-eks-ecaa3a6   192.168.34.156   98.80.75.77     Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
-NAME                       READY   STATUS    RESTARTS   AGE     IP               NODE                             NOMINATED NODE   READINESS GATES
-catalog-845dd6ddf6-br5ff   2/2     Running   0          7m20s   192.168.3.243    ip-192-168-3-186.ec2.internal    <none>           <none>
-catalog-845dd6ddf6-nzxjl   2/2     Running   0          7m36s   192.168.62.219   ip-192-168-34-156.ec2.internal   <none>           <none>
-orders-95997848d-q7r4n     2/2     Running   0          7m36s   192.168.40.201   ip-192-168-34-156.ec2.internal   <none>           <none>
+# Evidencia 03 - Kubernetes / Istio / LoadBalancers
+# Capturado: 2026-12-09 15:10 -03:00
+
+== Nodos ==
+NAME                             STATUS   ROLES    AGE    VERSION               INTERNAL-IP      EXTERNAL-IP   OS-IMAGE         KERNEL-VERSION                  CONTAINER-RUNTIME
+ip-192-168-19-112.ec2.internal   Ready    <none>   149m   v1.32.9-eks-ecaa3a6   192.168.19.112   <none>        Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
+ip-192-168-42-42.ec2.internal    Ready    <none>   149m   v1.32.9-eks-ecaa3a6   192.168.42.42    <none>        Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
+
+== Pods microservices-demo ==
+NAME                      READY   STATUS    RESTARTS   AGE     IP               NODE                             NOMINATED NODE   READINESS GATES
+catalog-d84f66bdf-6mkp4   2/2     Running   0          6m23s   192.168.37.172   ip-192-168-42-42.ec2.internal    <none>           <none>
+catalog-d84f66bdf-ntscp   2/2     Running   0          6m7s    192.168.0.209    ip-192-168-19-112.ec2.internal   <none>           <none>
+orders-55cd75c9cf-pt4dr   2/2     Running   0          6m23s   192.168.60.205   ip-192-168-42-42.ec2.internal    <none>           <none>
+
+== Pods istio-system ==
+NAME                                    READY   STATUS    RESTARTS   AGE
+istio-egressgateway-867f877455-wqbh4    1/1     Running   0          12h
+istio-ingressgateway-867c68fd7c-5g5x2   1/1     Running   0          12h
+istiod-cf965bfc4-4mvqr                  1/1     Running   0          12h
+kiali-85658cf7b5-g2tqp                  1/1     Running   0          12h
+prometheus-ff496cdbd-lsx8w              2/2     Running   0          12h
+
+== Servicios microservices-demo ==
 NAME      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-catalog   ClusterIP   10.100.215.31   <none>        8002/TCP   22m
-orders    ClusterIP   10.100.24.54    <none>        8001/TCP   22m
-NAME                                      AGE
-gateway.networking.istio.io/eft-gateway   21m
+catalog   ClusterIP   10.100.215.31   <none>        8002/TCP   13h
+orders    ClusterIP   10.100.24.54    <none>        8001/TCP   13h
 
-NAME                                                    GATEWAYS          HOSTS   AGE
-virtualservice.networking.istio.io/eft-virtualservice   ["eft-gateway"]   ["*"]   21m
-
-NAME                                           MODE     AGE
-peerauthentication.security.istio.io/default   STRICT   21m
+== Ingress y Kiali ==
 NAME                   TYPE           CLUSTER-IP       EXTERNAL-IP                                                               PORT(S)                                                                      AGE
-istio-ingressgateway   LoadBalancer   10.100.163.183   a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com   15021:31134/TCP,80:32335/TCP,443:32428/TCP,31400:31404/TCP,15443:30500/TCP   24m
-kiali-lb               LoadBalancer   10.100.82.112    a3185ed53bc36400baf072025f522f20-1607861123.us-east-1.elb.amazonaws.com   20001:31382/TCP                                                              11m
+istio-ingressgateway   LoadBalancer   10.100.163.183   a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com   15021:31134/TCP,80:32335/TCP,443:32428/TCP,31400:31404/TCP,15443:30500/TCP   13h
+kiali-lb               LoadBalancer   10.100.82.112    a3185ed53bc36400baf072025f522f20-1607861123.us-east-1.elb.amazonaws.com   20001:31382/TCP                                                              13h
+
+== ELB ==
+------------------------------------------------------------------------------------------------------------------------------
+|                                                    DescribeLoadBalancers                                                   |
++--------------------------------------------------------------------------+------------+------------------------------------+
+|                                    DNS                                   |    HC      |               Name                 |
++--------------------------------------------------------------------------+------------+------------------------------------+
+|  a3185ed53bc36400baf072025f522f20-1607861123.us-east-1.elb.amazonaws.com |  TCP:31382 |  a3185ed53bc36400baf072025f522f20  |
+|  a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com |  TCP:31134 |  a0ac5f9b11af54b79b2582e55ca2147f  |
++--------------------------------------------------------------------------+------------+------------------------------------+
