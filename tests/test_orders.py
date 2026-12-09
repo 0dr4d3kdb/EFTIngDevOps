@@ -29,3 +29,18 @@ def test_cantidad_invalida():
         "/orders?product_id=p1&quantity=-1"
     )
     assert response.status_code == 422
+
+def test_catalogo_payload_invalido():
+    mock_response = Mock()
+    mock_response.status_code = 200
+    mock_response.json.return_value = {"id": "p1"}
+
+    with patch(
+        "orders.main.httpx.get",
+        return_value=mock_response
+    ):
+        response = client.post(
+            "/orders?product_id=p1&quantity=2"
+        )
+
+    assert response.status_code == 502
