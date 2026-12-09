@@ -11,15 +11,15 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
-RUN groupadd --system appgroup && \
-    useradd --system --gid appgroup appuser
+RUN groupadd --system --gid 10001 appgroup && \
+    useradd --system --uid 10001 --gid appgroup appuser
 
 COPY --from=builder /install /usr/local
 COPY orders/main.py ./main.py
 
 ENV CATALOG_URL=http://catalog:8002
 
-USER appuser
+USER 10001
 
 EXPOSE 8001
 
