@@ -1,9 +1,26 @@
-== Health ==
+# Evidencia 04 - Prueba de aceptacion (smoke) contra el ELB
+# Capturado: 2026-12-09 15:11 -03:00
+# Base: http://a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com
+
+== GET /health ==
 {"status":"ok"}
-== Listar productos ==
+HTTP=200
+
+== GET /products ==
 [{"id":"p1","name":"Teclado","price":24990},{"id":"p2","name":"Mouse","price":12990},{"id":"p3","name":"Monitor","price":189990}]
-== Crear pedido ==
-{"id":4,"product_id":"p1","name":"Teclado","quantity":2,"total":49980}
-== Listar pedidos ==
-[{"id":1,"product_id":"p1","name":"Teclado","quantity":2,"total":49980},{"id":2,"product_id":"p1","name":"Teclado","quantity":2,"total":49980},{"id":3,"product_id":"p1","name":"Teclado","quantity":2,"total":49980},{"id":4,"product_id":"p1","name":"Teclado","quantity":2,"total":49980}]
-SMOKE OK
+HTTP=200
+
+== POST /orders?product_id=p1&quantity=2 ==
+{"id":3,"product_id":"p1","name":"Teclado","quantity":2,"total":49980}
+HTTP=200
+
+== GET /orders ==
+[{"id":1,"product_id":"p1","name":"Teclado","quantity":2,"total":49980},{"id":2,"product_id":"p1","name":"Teclado","quantity":2,"total":49980},{"id":3,"product_id":"p1","name":"Teclado","quantity":2,"total":49980}]
+HTTP=200
+
+== POST /orders con product_id invalido (seguridad) ==
+{"detail":"product_id invalido"}
+HTTP=400
+
+
+RESULTADO: aceptacion OK (health/products/orders 200; entrada invalida 400).

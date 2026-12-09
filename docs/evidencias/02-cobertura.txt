@@ -1,33 +1,40 @@
-============================= test session starts =============================
-platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\HP\Desktop\Desarrollo\IngDevOps\ETDevOps\EFTIngDevOps\.venv\Scripts\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\HP\Desktop\Desarrollo\IngDevOps\ETDevOps\EFTIngDevOps
-plugins: anyio-4.16.0, cov-7.1.0
-collecting ... collected 8 items
+# Evidencia 02 - Pruebas y cobertura (pytest-cov)
+# Capturado: 2026-12-09 15:10 -03:00
 
-tests/test_catalog.py::test_listar_productos PASSED                      [ 12%]
-tests/test_catalog.py::test_producto_existente PASSED                    [ 25%]
-tests/test_catalog.py::test_producto_inexistente PASSED                  [ 37%]
-tests/test_catalog.py::test_stock_producto_existente PASSED              [ 50%]
-tests/test_catalog.py::test_stock_producto_inexistente PASSED            [ 62%]
-tests/test_orders.py::test_crear_orden PASSED                            [ 75%]
-tests/test_orders.py::test_cantidad_invalida PASSED                      [ 87%]
-tests/test_orders.py::test_catalogo_payload_invalido PASSED              [100%]
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\User\Desktop\EPIIIDevOps\EFTIngDevOps\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\User\Desktop\EPIIIDevOps\EFTIngDevOps
+plugins: anyio-4.16.0, cov-7.1.0
+collecting ... collected 12 items
+
+tests/test_catalog.py::test_listar_productos PASSED                      [  8%]
+tests/test_catalog.py::test_producto_existente PASSED                    [ 16%]
+tests/test_catalog.py::test_producto_inexistente PASSED                  [ 25%]
+tests/test_catalog.py::test_stock_producto_existente PASSED              [ 33%]
+tests/test_catalog.py::test_stock_producto_inexistente PASSED            [ 41%]
+tests/test_orders.py::test_crear_orden PASSED                            [ 50%]
+tests/test_orders.py::test_cantidad_invalida PASSED                      [ 58%]
+tests/test_orders.py::test_product_id_invalido PASSED                    [ 66%]
+tests/test_orders.py::test_catalogo_payload_invalido PASSED              [ 75%]
+tests/test_orders.py::test_catalogo_precio_no_numerico PASSED            [ 83%]
+tests/test_orders.py::test_catalogo_precio_negativo PASSED               [ 91%]
+tests/test_orders.py::test_catalogo_nombre_vacio PASSED                  [100%]
 
 ============================== warnings summary ===============================
 .venv\Lib\site-packages\fastapi\testclient.py:1
-  C:\Users\HP\Desktop\Desarrollo\IngDevOps\ETDevOps\EFTIngDevOps\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  C:\Users\User\Desktop\EPIIIDevOps\EFTIngDevOps\.venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
     from starlette.testclient import TestClient as TestClient  # noqa
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 =============================== tests coverage ================================
-_______________ coverage: platform win32, python 3.13.7-final-0 _______________
+_______________ coverage: platform win32, python 3.11.9-final-0 _______________
 
-Name              Stmts   Miss  Cover   Missing
------------------------------------------------
-catalog\main.py      23      1    96%   46
-orders\main.py       33      6    82%   28-29, 32, 34, 53, 57
------------------------------------------------
-TOTAL                56      7    88%
-Required test coverage of 80% reached. Total coverage: 87.50%
-======================== 8 passed, 1 warning in 1.46s =========================
+Name              Stmts   Miss  Cover
+-------------------------------------
+catalog\main.py      23      1    96%
+orders\main.py       39      6    85%
+-------------------------------------
+TOTAL                62      7    89%
+Required test coverage of 80% reached. Total coverage: 88.71%
+======================== 12 passed, 1 warning in 1.11s ========================
