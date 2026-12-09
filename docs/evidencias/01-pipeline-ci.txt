@@ -1,38 +1,12 @@
-# Evidencia del pipeline (GitHub Actions)
+# Evidencia 01 - GitHub Actions (CI/CD)
+# Capturado: 2026-12-09 15:10 -03:00
+# Repo: https://github.com/0dr4d3kdb/EFTIngDevOps/actions
 
-Repositorio: https://github.com/0dr4d3kdb/EFTIngDevOps
-
-## Run en `main` (push) — 2026-12-09
-
-https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48232609905
-
-| Job | Resultado |
-|---|---|
-| Pruebas y cobertura (80%) | success |
-| Pruebas unitarias dentro del contenedor | success |
-| Seguridad (Snyk + Gitleaks) | failure (revisar SNYK_TOKEN) |
-| Calidad (SonarCloud, Quality Gate) | failure (revisar SONAR_TOKEN / Quality Gate) |
-| Build, escaneo y publicación en Docker Hub | skipped (depende de los anteriores) |
-
-## Run en `develop` (push) — 2026-12-09
-
-https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48233386151
-
-Mismo resultado: pruebas OK; Snyk y SonarCloud fallan.
-
-## Interpretación
-
-- Los jobs de pruebas (host y contenedor) pasan: la calidad del código
-  y la cobertura sobre 80% están garantizadas.
-- Snyk y SonarCloud fallan en su paso de escaneo/análisis. Causas típicas:
-  token no configurado, token inválido o Quality Gate en rojo.
-- El job de build/publicación se omite porque depende de los anteriores.
-
-## Estado esperado tras corregir los tokens
-
-Todos los jobs en verde y publicación de imágenes en Docker Hub
-(`0dr4d3kdb/catalog-service` y `0dr4d3kdb/orders-service`) con tag SHA.
-
-> Configuración: Settings → Secrets and variables → Actions.
-> Secretos: `SONAR_TOKEN`, `SNYK_TOKEN`, `DOCKERHUB_USER`, `DOCKERHUB_TOKEN`.
-> Variables: `AWS_REGION`, `EKS_CLUSTER_NAME`, `APP_URL`.
+gh : error connecting to api.github.com
+En línea: 5 Carácter: 8
++ $ci = (gh run list --repo 0dr4d3kdb/EFTIngDevOps --limit 15 2>&1 | Ou ...
++        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (error connecting to api.github.com:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+check your internet connection or https://githubstatus.com

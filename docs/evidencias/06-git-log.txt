@@ -1,26 +1,65 @@
-*   1c5d21b merge: actualiza evidencias
+# Evidencia 06 - Historial y ramas
+# Capturado: 2026-12-09 15:10 -03:00
+
+== git log --graph ==
+*   db42fc4 (origin/develop, develop) Merge remote-tracking branch 'origin/main' into develop
 |\  
-| * ad33e7b docs: regenera evidencias en UTF-8
-| * 204bfc5 ci: relanza pipeline para validar secretos
-* | faec0d5 merge: integra evidencias en main
-|\| 
-| * afee5df docs: agrega evidencias de ejecucion del despliegue
-| *   6842276 merge: sincroniza main en develop
+| *   1c9e7ed (HEAD -> docs/evidencias-cierre, origin/main, origin/HEAD, main) Merge pull request #8 from 0dr4d3kdb/hotfix/seguridad-sonar
 | |\  
+| | * 9d51fda (origin/hotfix/seguridad-sonar, hotfix/seguridad-sonar) fix(seguridad): corrige hallazgos de SonarCloud
 | |/  
-|/|   
-* | 076dc2d docs: aclara topologia de replicas en EKS
-* | feaf995 merge: integra develop en main (release v1.0.0)
+* | ef0ba0f Merge branch 'main' into develop
 |\| 
-| *   9056886 merge: integra feature de stock de productos
+| *   14f891a Merge pull request #6 from 0dr4d3kdb/hotfix/corregir-payload-catalogo
 | |\  
-| | * b5d0b1d feat(catalog): agrega endpoint de stock por producto
-| * | c38a313 chore(security): usuario numerico en Dockerfiles y orders con 1 replica
+| | * 65b547e (origin/hotfix/corregir-payload-catalogo, hotfix/corregir-payload-catalogo) ci: actualiza trivy-action a v0.36.0
+| | * 52d23ea ci: corrige referencia de trivy-action (v0.28.0)
+| | * 9695a31 fix(orders): valida tipo y rango del payload del catalogo
 | |/  
-* |   ad62b43 merge: integra hotfix de payload del catalogo
+* |   aa83b42 Merge pull request #7 from 0dr4d3kdb/feature/agregar-endpoint-stock
 |\ \  
 | |/  
 |/|   
-| * b7de82b fix(orders): maneja payload invalido del catalogo (502)
+| * 052660a (origin/feature/agregar-endpoint-stock, feature/agregar-endpoint-stock) ci: actualiza trivy-action a v0.36.0
+| * b46eede ci: corrige referencia de trivy-action (v0.28.0)
+| * 76a43f9 feat(catalog): agrega reporte de stock bajo
 |/  
-* f728aa2 chore: estructura inicial del proyecto EFT (microservicios catalog y orders)
+*   fad1414 merge: pendientes de continuidad
+|\  
+| * 8517365 docs: agrega pendientes para continuar manana
+| | * a138ad6 (origin/dependabot/github_actions/gitleaks/gitleaks-action-3) chore(deps): bump gitleaks/gitleaks-action from 2 to 3
+| |/  
+|/|   
+* | 6342035 merge: guia de despliegue y continuidad
+|\| 
+| * 3efa201 docs: guia de despliegue y continuidad entre equipos
+* | c602116 merge: sincroniza develop en main (CI fix, politica Snyk y docs)
+|\| 
+| * e5b9016 docs: registra causas y soluciones de los fallos del pipeline
+| * a774e67 ci(security): aceptacion de riesgo documentada para httpx y guia de seguridad
+| * 406f7ca ci: cobertura relativa a la raiz para el reporte de Sonar
+| * b6ecdbb ci: cobertura con rutas relativas para Sonar y reporte de vulnerabilidades Snyk
+* | b191100 merge: evidencias legibles
+|\| 
+| * fb6f516 docs: evidencias legibles en UTF-8 sin codigos ANSI
+* | 1c5d21b merge: actualiza evidencias
+|\| 
+
+== git branch -a ==
+  develop
+* docs/evidencias-cierre
+  feature/agregar-endpoint-stock
+  hotfix/corregir-payload-catalogo
+  hotfix/seguridad-sonar
+  main
+  remotes/origin/HEAD -> origin/main
+  remotes/origin/dependabot/github_actions/SonarSource/sonarqube-scan-action-8
+  remotes/origin/dependabot/github_actions/actions/download-artifact-8
+  remotes/origin/dependabot/github_actions/actions/setup-python-7
+  remotes/origin/dependabot/github_actions/aws-actions/configure-aws-credentials-6
+  remotes/origin/dependabot/github_actions/gitleaks/gitleaks-action-3
+  remotes/origin/develop
+  remotes/origin/feature/agregar-endpoint-stock
+  remotes/origin/hotfix/corregir-payload-catalogo
+  remotes/origin/hotfix/seguridad-sonar
+  remotes/origin/main
