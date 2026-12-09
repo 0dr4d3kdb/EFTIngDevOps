@@ -178,7 +178,7 @@ jobs:
             -t ${{ secrets.DOCKERHUB_USER }}/orders-service:${{ github.sha }} .
 
       - name: Trivy - escanear Catalog (corta en CRITICAL)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ secrets.DOCKERHUB_USER }}/catalog-service:${{ github.sha }}
           format: table
@@ -187,7 +187,7 @@ jobs:
           severity: CRITICAL
 
       - name: Trivy - escanear Orders (corta en CRITICAL)
-        uses: aquasecurity/trivy-action@v0.28.0
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: ${{ secrets.DOCKERHUB_USER }}/orders-service:${{ github.sha }}
           format: table
