@@ -41,6 +41,15 @@ def get_stock(product_id: str):
         raise HTTPException(status_code=404, detail="Producto no encontrado")
     return {"id": product_id, "stock": STOCK.get(product_id, 0)}
 
+@app.get("/stock/bajo")
+def low_stock(umbral: int = 5):
+    """Reporte de productos cuyo stock es menor o igual al umbral indicado."""
+    return [
+        {"id": pid, "stock": qty}
+        for pid, qty in STOCK.items()
+        if qty <= umbral
+    ]
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
