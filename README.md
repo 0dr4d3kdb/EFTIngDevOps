@@ -86,5 +86,32 @@ kubectl -n microservices-demo get pods,svc
 
 ## Secrets del repositorio
 
-`DOCKERHUB_USER`, `DOCKERHUB_TOKEN`, `SONAR_TOKEN`, `SNYK_TOKEN`, y (opcional) `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`.
-Variables: `SONAR_PROJECT_KEY`, `SONAR_ORG`, `AWS_REGION`, `EKS_CLUSTER_NAME`, `APP_URL`.
+Configurar en **Settings → Secrets and variables → Actions**.
+
+Secretos:
+
+| Secreto | Valor |
+|---|---|
+| `DOCKERHUB_USER` | `0dr4d3kdb` |
+| `DOCKERHUB_TOKEN` | token de acceso de Docker Hub (Read/Write) |
+| `SONAR_TOKEN` | token de SonarCloud (My Account → Security) |
+| `SNYK_TOKEN` | token de Snyk (Account settings → Auth Token) |
+| `AWS_ACCESS_KEY_ID` | credencial temporal del Learner Lab (opcional, solo para CD) |
+| `AWS_SECRET_ACCESS_KEY` | credencial temporal del Learner Lab (opcional) |
+| `AWS_SESSION_TOKEN` | token de sesión del Learner Lab (opcional) |
+
+Variables:
+
+| Variable | Valor |
+|---|---|
+| `AWS_REGION` | `us-east-1` |
+| `EKS_CLUSTER_NAME` | `eft-cluster` |
+| `APP_URL` | URL del ingress: `http://<elb-del-ingress>` (sin barra final) |
+
+> El workflow de CD se ejecuta en runners de GitHub, por lo que **no ve las
+> credenciales locales de PowerShell**. Para desplegar desde Actions hay que
+> cargar las credenciales temporales del Learner Lab como secretos. Si se
+> prefiere desplegar en local, el workflow queda documentado pero no se lanza.
+> Las credenciales del laboratorio expiran (~3–4 h): hay que refrescarlas antes
+> de cada ejecución del CD.
+
