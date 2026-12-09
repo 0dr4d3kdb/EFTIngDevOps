@@ -6,7 +6,7 @@
 
 > Este documento reemplaza el checklist de cierre anterior. Ahora cruza el proyecto completo contra la pauta de la EFT y deja explícitas las brechas, las tareas y las evidencias que faltan.
 >
-> **Estado del entorno:** las credenciales AWS fueron refrescadas. Al momento de este análisis los nodos EKS estaban `NotReady`, los pods en `Terminating` y la app respondía `000`; el primer paso es revalidar el acceso y recuperar el clúster antes de la demo.
+> **Estado del entorno (2026-12-09):** las credenciales AWS fueron refrescadas. Se detuvieron las EC2 para evitar gasto de créditos (sin borrarlas): `app`, `monitoring`, `kafka-1`, `kafka-2` y los 2 nodos del nodegroup `ng-lab` (`i-06464472f31d09b2a`, `i-0c93389f489cd11dc`) quedaron en `stopping/stopped`. El clúster EKS, los LoadBalancers y el NAT Gateway siguen existiendo (recursos que el material indica borrar al terminar la práctica para no consumir créditos). Para la demo hay que iniciar nodos/recuperar el clúster y recapturar evidencias.
 
 ## 0. Resumen ejecutivo
 
@@ -110,7 +110,7 @@ El enunciado y la pauta usan la misma sigla para conceptos distintos. Para la en
 - [ ] Actualizar las acciones de los PRs Dependabot y re-ejecutar CI.
 - [ ] Agregar `concurrency`, `timeout-minutes` y caché de Docker a los workflows.
 - [ ] Actualizar `index.html` para usar rutas relativas o servirlo detrás del ingress.
-- [ ] Limpieza final de AWS: EIP `54.157.227.230`, volumen `vol-09f941d48b6e1b7bb` y clúster/nodos al terminar.
+- [ ] Limpieza final de AWS (cuando no se use): aplicar el control de costos del material (ver sección 8). Mantener EC2 detenidas (no borrar); al terminar la práctica borrar clúster/LB/addon y verificar. Revisar también EIP `54.157.227.230` y volumen `vol-09f941d48b6e1b7bb`.
 
 ## 5. Evidencias a recapturar
 
@@ -147,19 +147,46 @@ El enunciado y la pauta usan la misma sigla para conceptos distintos. Para la en
 - [ ] Crear el tag de entrega (`v1.0.0`) y mantener la trazabilidad por SHA.
 - [ ] Revisar que los commits expliquen cada paso y decisión relevante.
 
-## 8. Runbook de recuperación del entorno
+## 8. Control de costos / uso responsable (material de estudio)
+
+> Basado en: `Guia_Alumno_CloudWatch.md` (Paso 9), `Guia_Alumno_Istio_Kiali.md` (Paso 7.5/8, “Lo MÁS caro”) y `EP3_DOY0101_Istio_CloudWatch_Estudiante.md` (IE6, limpieza verificada). No se incluyen prácticas fuera de ese material.
+
+### 8.1 Estado aplicado (2026-12-09, sin borrar EC2)
+- [x] EC2 detenidas (no terminadas): `app` (`i-0b04cae05d4d8f9bc`), `monitoring` (`i-046b4d80848ad09c9`), `kafka-1` (`i-0d3e3d015f8f752be`), `kafka-2` (`i-0fddeda37d6b21121`).
+- [x] Nodos EKS detenidos (no borrados): `i-06464472f31d09b2a`, `i-0c93389f489cd11dc` (nodegroup `ng-lab`).
+- [ ] Al retomar: iniciar las instancias necesarias y validar estado antes de la demo.
+
+### 8.2 Limpieza al terminar la práctica (cuando no se use el clúster)
+1. Borrar microservicios/namespace (si aplica): `kubectl delete namespace microservices-demo`.
+2. Borrar el LoadBalancer de Kiali (los LoadBalancer cuestan mientras existan): `kubectl delete -f k8s/kiali-lb.yaml`.
+3. Si se usó CloudWatch addon y se va a apagar el entorno: `aws eks delete-addon --cluster-name eft-cluster --addon-name amazon-cloudwatch-observability --region us-east-1`.
+4. (Opcional, si lo indica el docente) Desinstalar Istio: `istioctl uninstall --purge -y` y `kubectl delete namespace istio-system`.
+5. **Lo más caro: borrar el clúster EKS al terminar** (se lleva nodos/LB/addon asociados al clúster):
+   - Si existe manifiesto eksctl: `eksctl delete cluster -f <archivo-cluster>.yaml --wait`
+   - Alternativa equivalente: `eksctl delete cluster --name eft-cluster --region us-east-1 --wait`
+6. **Verificación (evidencia de limpieza):** `aws eks list-clusters --region us-east-1` debe mostrar `clusters: []`.
+7. Si un stack de CloudFormation queda colgado (material): `aws cloudformation delete-stack --stack-name eksctl-eft-cluster-cluster --region us-east-1`; si tiene termination protection, desactivarla primero y repetir. Regla: *delete > verificar que no queda stack > create*.
+
+### 8.3 Regla operativa de costo (Learner Lab)
+- **No usar = no dejar cobrando:** detener EC2 cuando no se usen; borrar clúster EKS/LB/addon al terminar la práctica.
+- Antes de cada sesión: refrescar credenciales (`AWS Details`) y confirmar identidad (`aws sts get-caller-identity`).
+- No crear roles IAM nuevos (usar `LabRole`/rol del lab, según material).
+
+## 9. Runbook de recuperación del entorno
 
 1. En AWS Academy: **Start Lab** y refrescar credenciales desde **AWS Details**.
 2. Verificar acceso: `aws sts get-caller-identity`.
-3. Reconectar `kubectl`: `aws eks update-kubeconfig --name eft-cluster --region us-east-1`.
-4. Revisar nodos: `kubectl get nodes`. Si están `NotReady`, iniciar las instancias o recrear el nodegroup.
-5. Si se recrean los nodos, reaplicar el fix de `kubelet` vía SSM: unit con containerd, sin `docker.service`, sin `--container-runtime` ni `--network-plugin`; luego `systemctl enable --now kubelet`.
-6. Verificar pods: `kubectl -n microservices-demo get pods`; si Istio no tiene endpoints, revisar `istiod` y los webhooks.
-7. Actualizar los secrets AWS en GitHub y ejecutar el CD; aprobar el environment `production`.
-8. Si cambia el ELB, actualizar `APP_URL`, `docs/DESPLIEGUE.md`, README y el QR.
-9. Recapturar las evidencias `01`, `03`, `04` y `06`.
+3. Iniciar las instancias detenidas (si aplica): nodos EKS `ng-lab` y, solo si se necesitan, `app/monitoring/kafka-*` (no borrarlas).
+4. Reconectar `kubectl`: `aws eks update-kubeconfig --name eft-cluster --region us-east-1`.
+5. Revisar nodos: `kubectl get nodes`. Si están `NotReady`, revisar kubelet/SSM o recrear el nodegroup.
+6. Si se recrean los nodos, reaplicar el fix de `kubelet` vía SSM: unit con containerd, sin `docker.service`, sin `--container-runtime` ni `--network-plugin`; luego `systemctl enable --now kubelet`.
+7. Verificar pods: `kubectl -n microservices-demo get pods`; si Istio no tiene endpoints, revisar `istiod` y los webhooks.
+8. Actualizar los secrets AWS en GitHub y ejecutar el CD; aprobar el environment `production`.
+9. Si cambia el ELB, actualizar `APP_URL`, `docs/DESPLIEGUE.md`, README y el QR.
+10. Recapturar las evidencias `01`, `03`, `04` y `06`.
+11. Al terminar la demo/práctica: aplicar la sección 8.2 (limpieza/verificación) para no consumir créditos.
 
-## 9. Referencias verificadas
+## 10. Referencias verificadas
 
 | Elemento | Referencia |
 |---|---|
@@ -180,7 +207,7 @@ El enunciado y la pauta usan la misma sigla para conceptos distintos. Para la en
 | Clúster | `eft-cluster` (us-east-1), nodegroup `ng-lab` (2 x t3.medium) |
 | Tags | Ninguno publicado todavía |
 
-## 10. Notas de mantenimiento
+## 11. Notas de mantenimiento
 
 - `EFT_DOY0101_Estudiante.md` no se versiona en el repositorio.
 - Los PRs Dependabot #1–#5 siguen abiertos y sus corridas fallan; no bloquean la entrega, pero conviene definir una política antes de la defensa.
