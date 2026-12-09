@@ -1,4 +1,4 @@
-﻿============================= test session starts =============================
+============================= test session starts =============================
 platform win32 -- Python 3.13.7, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\HP\Desktop\Desarrollo\IngDevOps\ETDevOps\EFTIngDevOps\.venv\Scripts\python.exe
 cachedir: .pytest_cache
 rootdir: C:\Users\HP\Desktop\Desarrollo\IngDevOps\ETDevOps\EFTIngDevOps
@@ -30,4 +30,4 @@ orders\main.py       33      6    82%   28-29, 32, 34, 53, 57
 -----------------------------------------------
 TOTAL                56      7    88%
 Required test coverage of 80% reached. Total coverage: 87.50%
-======================== 8 passed, 1 warning in 1.50s =========================
+======================== 8 passed, 1 warning in 1.46s =========================
