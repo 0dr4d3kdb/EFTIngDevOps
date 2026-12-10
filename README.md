@@ -28,14 +28,14 @@ Istio Ingress Gateway (EKS)
 
 ```text
 .
-|-- .github/        # workflows CI/CD, Dependabot, CODEOWNERS, plantilla PR
-|-- catalog/        # API de productos + Dockerfile
-|-- orders/         # API de pedidos + Dockerfile
-|-- tests/          # pruebas pytest (unitarias e integracion)
-|-- k8s/            # manifests EKS, Istio, HPA/PDB
-|-- monitoring/     # dashboard CloudWatch
-|-- scripts/        # smoke test y scripts de evidencia/alarma
-|-- docs/evidencias/# evidencias de ejecucion
+|-- .github/         # workflows CI/CD, Dependabot, CODEOWNERS, plantilla PR
+|-- catalog/         # API de productos + Dockerfile
+|-- orders/          # API de pedidos + Dockerfile
+|-- tests/           # pruebas pytest (unitarias e integracion)
+|-- k8s/             # manifests EKS, Istio, HPA/PDB
+|-- monitoring/      # dashboard CloudWatch
+|-- scripts/         # smoke test y scripts de evidencia/alarma
+|-- docs/evidencias/ # evidencias de ejecucion
 |-- compose.yaml
 |-- Dockerfile.test
 `-- requirements.txt
@@ -131,21 +131,19 @@ eksctl delete cluster --name eft-cluster --region us-east-1
 
 ## Branching y trazabilidad
 
-Se uso GitFlow simplificado: `main` (estable), `develop` (integracion), `feature/*` y `hotfix/*` por PR. Ejemplos reales: PR #6/#8 (hotfix) y PR #7 (feature/stock) mergeados. Convencion de commits: Conventional Commits (`feat/fix/docs/ci/test/chore`). El detalle de flujo y protecciones esta respaldado por el historial de Git (`git log --graph`) y los PRs del repo.
+Se uso un GitFlow simplificado: `main` estable, `develop` para integracion, y ramas cortas `feature/*` y `hotfix/*` que entran por PR. Ejemplos reales en el historial: PR #6/#8 (hotfix) y PR #7 (feature/stock), ademas de PR #9 con evidencias. Commits con Conventional Commits (`feat/fix/docs/ci/test/chore`). La proteccion se apoyo en PR + checks de CI y aprobacion del environment `production` para CD.
 
 ## Evidencias
 
-Las evidencias estan en [`docs/evidencias/`](docs/evidencias/) (capturas + salidas de comandos + metricas). Resumen:
+Las evidencias estan en [`docs/evidencias/`](docs/evidencias/) (capturas + salidas + metricas).
 
-| Indicador | Evidencia |
-|---|---|
-| Ramas/PRs (IE1,IE3,IE5) | PRs #6 #7 #8 #9 mergeados; `06-git-log.txt`; `02-ramas-prs-github.png` |
-| CI/CD y calidad (IE4,IE7,IE8,IE9) | `01-pipeline-ci.txt`, `02-cobertura.txt`, `18-sonar-quality-gate.png`, `19-actions-ci-verde.png` |
-| Imagenes Docker (IE2,IE6) | Dockerfiles + `14-dockerhub.png` |
-| K8s/Istio/aceptacion (IE10,IE12,IE13) | `03-kubernetes.txt`, `04-aceptacion-smoke.txt`, `11-kiali-grafo.png`, `13-app-elb.png`, `07-istio-metricas.txt` |
-| CloudWatch (IE11,IE12) | `05-cloudwatch.txt`, `15-cloudwatch-cpu-memoria.png` |
+- **Ramas/PRs (IE1,IE3,IE5)**: PRs #6, #7, #8, #9 mergeados; `docs/evidencias/06-git-log.txt`, `02-ramas-prs-github.png`.
+- **CI/CD y calidad (IE4,IE7,IE8,IE9)**: `01-pipeline-ci.txt`, `02-cobertura.txt`, `18-sonar-quality-gate.png`, `19-actions-ci-verde.png`.
+- **Imagenes Docker (IE2,IE6)**: Dockerfiles del repo y `14-dockerhub.png`.
+- **K8s/Istio/aceptacion (IE10,IE12,IE13)**: `03-kubernetes.txt`, `04-aceptacion-smoke.txt`, `11-kiali-grafo.png`, `13-app-elb.png`, `07-istio-metricas.txt`.
+- **CloudWatch (IE11,IE12)**: `05-cloudwatch.txt`, `15-cloudwatch-cpu-memoria.png`.
 
-Resultados (2026-12-09): smoke OK (200/4xx esperado), 27.23 req/s sin 5xx, latencia p95 `catalog` 4.86 ms / `orders` 75.21 ms, nodos CPU ~5% y alarma `eft-cluster-cpu-alta` en OK.
+Resultados medidos (2026-12-09): smoke OK (200 y 4xx esperado), 27.23 req/s sin 5xx, latencia p95 `catalog` 4.86 ms / `orders` 75.21 ms, nodos con CPU ~5% y alarma `eft-cluster-cpu-alta` en OK.
 
 ## Uso de IA
 
