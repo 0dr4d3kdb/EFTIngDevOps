@@ -149,8 +149,9 @@ Resultados medidos (2026-12-09): smoke OK (200 y 4xx esperado), 27.23 req/s sin 
 
 Se uso OpenCode (GPT-5.4 mini) como apoyo para diagnostico, scripts de evidencia y borradores de docs/manifests; los cambios se revisaron y ejecutaron en el entorno real (EKS/CloudWatch/GitHub). Las reflexiones personales deben quedar escritas por cada integrante:
 
-- **Daniel Betancourt:** *(pendiente, personal)*
-- **Rodrigo Munoz:** *(pendiente, personal)*
+- **Daniel Betancourt:** *Mi participación en el proyecto estuvo enfocada principalmente en la configuración del pipeline CI/CD, el despliegue en AWS y la supervisión del funcionamiento de la aplicación. Una de las dificultades que enfrenté fue recuperar el clúster eft-cluster después de reanudar el laboratorio, ya que los nodos no lograban conectarse correctamente. Esta experiencia me permitió entender que no basta con que las pruebas y el pipeline funcionen, sino que también es fundamental comprobar que todo opere correctamente en el entorno real. Para un próximo proyecto, mejoraría la automatización de las pruebas y la preparación del entorno para evitar problemas durante los despliegues.*
+
+- **Rodrigo Muñoz:** *Mi participación estuvo enfocada principalmente en el desarrollo de los microservicios catalog y orders, además de sus pruebas e integración con el pipeline. Uno de los desafíos fue resolver las limitaciones del servicio de pedidos, que almacena la información en memoria y requiere mantenerse con una sola réplica. Durante el proyecto aprendí la importancia de integrar las pruebas y la seguridad desde el inicio del desarrollo, y no dejarlas solamente para el final. Si tuviera que repetir la experiencia, incorporaría una base de datos para los pedidos y planificaría mejor las distintas etapas de trabajo.*
 
 ## Secrets / variables (GitHub Actions)
 
