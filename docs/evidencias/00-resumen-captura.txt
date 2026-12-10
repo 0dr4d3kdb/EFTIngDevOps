@@ -1,0 +1,11 @@
+# Captura de evidencias - 2026-12-09 20:17:11 -03:00
+
+- 01-pipeline-ci.txt / 06-git-log.txt: OK
+- 03-kubernetes.txt: OK
+- 08-trafico.txt: OK
+- 07-istio-metricas.txt: OK
+- 05-cloudwatch.txt / 15-cloudwatch-cpu-memoria.png: OK
+- 04-aceptacion-smoke.txt: OK
+
+Capturas manuales pendientes (navegador): 02-ramas-prs-github.png, 09-kiali-grafo.png, 10-kiali-mtls.png, 11-kiali-trafico.png, 12-kiali-latencias.png, 13-app-elb.png, 14-dockerhub.png, 16-cloudwatch-alarma.png, 17-cd-aprobacion.png.
+Ver docs/evidencias/README.md para la lista completa y el IE asociado.

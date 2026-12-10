@@ -1,41 +1,85 @@
-# Evidencia 03 - Kubernetes / Istio / LoadBalancers
-# Capturado: 2026-12-09 15:10 -03:00
+# Evidencia 03 - Kubernetes / Istio / HPA / PDB
+# Capturado: 2026-12-09 20:17:15 -03:00
+# Cluster: arn:aws:eks:us-east-1:590183680860:cluster/eft-cluster
 
 == Nodos ==
-NAME                             STATUS   ROLES    AGE    VERSION               INTERNAL-IP      EXTERNAL-IP   OS-IMAGE         KERNEL-VERSION                  CONTAINER-RUNTIME
-ip-192-168-19-112.ec2.internal   Ready    <none>   149m   v1.32.9-eks-ecaa3a6   192.168.19.112   <none>        Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
-ip-192-168-42-42.ec2.internal    Ready    <none>   149m   v1.32.9-eks-ecaa3a6   192.168.42.42    <none>        Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
+NAME                             STATUS   ROLES    AGE     VERSION               INTERNAL-IP      EXTERNAL-IP   OS-IMAGE         KERNEL-VERSION                  CONTAINER-RUNTIME
+ip-192-168-43-208.ec2.internal   Ready    <none>   8m25s   v1.32.9-eks-ecaa3a6   192.168.43.208   <none>        Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
+ip-192-168-7-213.ec2.internal    Ready    <none>   8m28s   v1.32.9-eks-ecaa3a6   192.168.7.213    <none>        Amazon Linux 2   5.10.245-245.983.amzn2.x86_64   containerd://1.7.29
 
-== Pods microservices-demo ==
-NAME                      READY   STATUS    RESTARTS   AGE     IP               NODE                             NOMINATED NODE   READINESS GATES
-catalog-d84f66bdf-6mkp4   2/2     Running   0          6m23s   192.168.37.172   ip-192-168-42-42.ec2.internal    <none>           <none>
-catalog-d84f66bdf-ntscp   2/2     Running   0          6m7s    192.168.0.209    ip-192-168-19-112.ec2.internal   <none>           <none>
-orders-55cd75c9cf-pt4dr   2/2     Running   0          6m23s   192.168.60.205   ip-192-168-42-42.ec2.internal    <none>           <none>
+== Pods (todos los namespaces) ==
+NAMESPACE            NAME                                                              READY   STATUS    RESTARTS   AGE     IP               NODE                             NOMINATED NODE   READINESS GATES
+amazon-cloudwatch    amazon-cloudwatch-observability-controller-manager-7d8b5bb84r9r   1/1     Running   0          3h9m    192.168.19.178   ip-192-168-7-213.ec2.internal    <none>           <none>
+amazon-cloudwatch    cloudwatch-agent-5vhhb                                            1/1     Running   0          8m28s   192.168.43.208   ip-192-168-43-208.ec2.internal   <none>           <none>
+amazon-cloudwatch    cloudwatch-agent-qn2fn                                            1/1     Running   0          8m31s   192.168.7.213    ip-192-168-7-213.ec2.internal    <none>           <none>
+amazon-cloudwatch    fluent-bit-kqvwr                                                  1/1     Running   0          8m31s   192.168.7.213    ip-192-168-7-213.ec2.internal    <none>           <none>
+amazon-cloudwatch    fluent-bit-ndsgs                                                  1/1     Running   0          8m28s   192.168.43.208   ip-192-168-43-208.ec2.internal   <none>           <none>
+istio-system         istio-egressgateway-867f877455-bjzwn                              1/1     Running   0          3h9m    192.168.0.230    ip-192-168-7-213.ec2.internal    <none>           <none>
+istio-system         istio-ingressgateway-867c68fd7c-h6vks                             1/1     Running   0          3h9m    192.168.15.159   ip-192-168-7-213.ec2.internal    <none>           <none>
+istio-system         istiod-cf965bfc4-zg448                                            1/1     Running   0          3h9m    192.168.11.199   ip-192-168-7-213.ec2.internal    <none>           <none>
+istio-system         kiali-85658cf7b5-bgb5m                                            1/1     Running   0          3h9m    192.168.21.190   ip-192-168-7-213.ec2.internal    <none>           <none>
+istio-system         prometheus-ff496cdbd-sxz69                                        2/2     Running   0          3h9m    192.168.22.197   ip-192-168-7-213.ec2.internal    <none>           <none>
+kube-system          aws-node-9s87s                                                    2/2     Running   0          8m31s   192.168.7.213    ip-192-168-7-213.ec2.internal    <none>           <none>
+kube-system          aws-node-kfctr                                                    2/2     Running   0          8m27s   192.168.43.208   ip-192-168-43-208.ec2.internal   <none>           <none>
+kube-system          coredns-74944558c6-jbzdj                                          1/1     Running   0          174m    192.168.6.6      ip-192-168-7-213.ec2.internal    <none>           <none>
+kube-system          coredns-74944558c6-jssm6                                          1/1     Running   0          174m    192.168.29.207   ip-192-168-7-213.ec2.internal    <none>           <none>
+kube-system          kube-proxy-b8w6j                                                  1/1     Running   0          8m31s   192.168.7.213    ip-192-168-7-213.ec2.internal    <none>           <none>
+kube-system          kube-proxy-jrlsg                                                  1/1     Running   0          8m27s   192.168.43.208   ip-192-168-43-208.ec2.internal   <none>           <none>
+kube-system          metrics-server-855bcf5f64-lvdlm                                   1/1     Running   0          174m    192.168.1.112    ip-192-168-7-213.ec2.internal    <none>           <none>
+kube-system          metrics-server-855bcf5f64-w9n4z                                   1/1     Running   0          174m    192.168.22.253   ip-192-168-7-213.ec2.internal    <none>           <none>
+microservices-demo   catalog-b5cc66bf7-7pw5f                                           2/2     Running   0          7m26s   192.168.15.188   ip-192-168-7-213.ec2.internal    <none>           <none>
+microservices-demo   catalog-b5cc66bf7-gqk4z                                           2/2     Running   0          7m26s   192.168.52.223   ip-192-168-43-208.ec2.internal   <none>           <none>
+microservices-demo   orders-7d7d7f7f46-lmfdw                                           2/2     Running   0          5m41s   192.168.32.153   ip-192-168-43-208.ec2.internal   <none>           <none>
 
-== Pods istio-system ==
-NAME                                    READY   STATUS    RESTARTS   AGE
-istio-egressgateway-867f877455-wqbh4    1/1     Running   0          12h
-istio-ingressgateway-867c68fd7c-5g5x2   1/1     Running   0          12h
-istiod-cf965bfc4-4mvqr                  1/1     Running   0          12h
-kiali-85658cf7b5-g2tqp                  1/1     Running   0          12h
-prometheus-ff496cdbd-lsx8w              2/2     Running   0          12h
+== Deployments ==
+NAMESPACE            NAME                                                 READY   UP-TO-DATE   AVAILABLE   AGE
+amazon-cloudwatch    amazon-cloudwatch-observability-controller-manager   1/1     1            1           18h
+istio-system         istio-egressgateway                                  1/1     1            1           18h
+istio-system         istio-ingressgateway                                 1/1     1            1           18h
+istio-system         istiod                                               1/1     1            1           18h
+istio-system         kiali                                                1/1     1            1           18h
+istio-system         prometheus                                           1/1     1            1           18h
+kube-system          coredns                                              2/2     2            2           18h
+kube-system          metrics-server                                       2/2     2            2           18h
+microservices-demo   catalog                                              2/2     2            2           18h
+microservices-demo   orders                                               1/1     1            1           18h
+
+== HPA ==
+NAME      REFERENCE            TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+catalog   Deployment/catalog   cpu: 5%/70%   2         4         2          111s
+
+== PodDisruptionBudgets ==
+NAME      MIN AVAILABLE   MAX UNAVAILABLE   ALLOWED DISRUPTIONS   AGE
+catalog   1               N/A               1                     110s
+orders    1               N/A               0                     110s
 
 == Servicios microservices-demo ==
 NAME      TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
-catalog   ClusterIP   10.100.215.31   <none>        8002/TCP   13h
-orders    ClusterIP   10.100.24.54    <none>        8001/TCP   13h
+catalog   ClusterIP   10.100.215.31   <none>        8002/TCP   18h
+orders    ClusterIP   10.100.24.54    <none>        8001/TCP   18h
 
-== Ingress y Kiali ==
-NAME                   TYPE           CLUSTER-IP       EXTERNAL-IP                                                               PORT(S)                                                                      AGE
-istio-ingressgateway   LoadBalancer   10.100.163.183   a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com   15021:31134/TCP,80:32335/TCP,443:32428/TCP,31400:31404/TCP,15443:30500/TCP   13h
-kiali-lb               LoadBalancer   10.100.82.112    a3185ed53bc36400baf072025f522f20-1607861123.us-east-1.elb.amazonaws.com   20001:31382/TCP                                                              13h
+== Servicios Istio ==
+NAME                          TYPE           CLUSTER-IP       EXTERNAL-IP                                                               PORT(S)                                                                      AGE
+istio-egressgateway           ClusterIP      10.100.178.49    <none>                                                                    80/TCP,443/TCP                                                               18h
+istio-ingressgateway          LoadBalancer   10.100.163.183   a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com   15021:31134/TCP,80:32335/TCP,443:32428/TCP,31400:31404/TCP,15443:30500/TCP   18h
+istiod                        ClusterIP      10.100.250.133   <none>                                                                    15010/TCP,15012/TCP,443/TCP,15014/TCP                                        18h
+istiod-revision-tag-default   ClusterIP      10.100.246.152   <none>                                                                    15010/TCP,15012/TCP,443/TCP,15014/TCP                                        18h
+kiali                         ClusterIP      10.100.195.101   <none>                                                                    20001/TCP,9090/TCP                                                           18h
+kiali-lb                      LoadBalancer   10.100.82.112    a3185ed53bc36400baf072025f522f20-1607861123.us-east-1.elb.amazonaws.com   20001:31382/TCP                                                              18h
+prometheus                    ClusterIP      10.100.178.145   <none>                                                                    9090/TCP                                                                     18h
 
-== ELB ==
-------------------------------------------------------------------------------------------------------------------------------
-|                                                    DescribeLoadBalancers                                                   |
-+--------------------------------------------------------------------------+------------+------------------------------------+
-|                                    DNS                                   |    HC      |               Name                 |
-+--------------------------------------------------------------------------+------------+------------------------------------+
-|  a3185ed53bc36400baf072025f522f20-1607861123.us-east-1.elb.amazonaws.com |  TCP:31382 |  a3185ed53bc36400baf072025f522f20  |
-|  a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com |  TCP:31134 |  a0ac5f9b11af54b79b2582e55ca2147f  |
-+--------------------------------------------------------------------------+------------+------------------------------------+
+== Recursos Istio ==
+NAME                                      AGE
+gateway.networking.istio.io/eft-gateway   18h
+
+NAME                                                    GATEWAYS          HOSTS   AGE
+virtualservice.networking.istio.io/eft-virtualservice   ["eft-gateway"]   ["*"]   18h
+
+NAME                                           MODE     AGE
+peerauthentication.security.istio.io/default   STRICT   18h
+
+== Rollout catalog ==
+deployment "catalog" successfully rolled out
+
+== Rollout orders ==
+deployment "orders" successfully rolled out

@@ -1,0 +1,19 @@
+# Evidencia 07 - Metricas de la malla (Prometheus/Istio)
+# Capturado: 2026-12-09 20:30:43 -03:00
+
+== Requests por segundo (ventana 5m, reporter=destination) ==
+catalog: 1,663 req/s
+orders: 1,119 req/s
+
+== Errores 5xx por segundo (ventana 5m) ==
+Sin errores 5xx en la ventana.
+
+== Latencias catalog (ms, ventana 5m, reporter=destination) ==
+p50: 1,33 ms
+p95: 4,86 ms
+p99: 8,95 ms
+
+== Latencias orders (ms, ventana 5m, reporter=destination) ==
+p50: 12,00 ms
+p95: 75,21 ms
+p99: 202,15 ms

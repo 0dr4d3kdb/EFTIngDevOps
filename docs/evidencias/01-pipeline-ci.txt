@@ -1,12 +1,50 @@
 # Evidencia 01 - GitHub Actions (CI/CD)
-# Capturado: 2026-12-09 15:10 -03:00
-# Repo: https://github.com/0dr4d3kdb/EFTIngDevOps/actions
+# Capturado: 2026-12-09 20:17:11 -03:00
+# Repositorio: https://github.com/0dr4d3kdb/EFTIngDevOps
 
-gh : error connecting to api.github.com
-En línea: 5 Carácter: 8
-+ $ci = (gh run list --repo 0dr4d3kdb/EFTIngDevOps --limit 15 2>&1 | Ou ...
-+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-    + CategoryInfo          : NotSpecified: (error connecting to api.github.com:String) [], RemoteException
-    + FullyQualifiedErrorId : NativeCommandError
- 
-check your internet connection or https://githubstatus.com
+== Ultimas corridas ==
+WORKFLOW               RAMA       EVENTO       ESTADO     FECHA
+CI/CD Microservicios EFT docs/pendientes-rubrica pull_request success    2026-12-09T19:54:39Z
+CI/CD Microservicios EFT docs/pendientes-rubrica pull_request success    2026-12-09T19:08:21Z
+CI/CD Microservicios EFT develop    push         success    2026-12-09T18:26:02Z
+CD - Deploy a EKS      main       workflow_run success    2026-12-09T18:21:21Z
+CI/CD Microservicios EFT main       push         success    2026-12-09T18:19:18Z
+CI/CD Microservicios EFT docs/evidencias-cierre pull_request success    2026-12-09T18:11:57Z
+CI/CD Microservicios EFT develop    push         success    2026-12-09T18:07:40Z
+CD - Deploy a EKS      main       workflow_run success    2026-12-09T17:54:53Z
+CI/CD Microservicios EFT main       push         success    2026-12-09T17:52:45Z
+CI/CD Microservicios EFT hotfix/seguridad-sonar pull_request success    2026-12-09T17:45:58Z
+CI/CD Microservicios EFT dependabot/github_actions/SonarSource/sonarqube-scan-action-8 pull_request failure    2026-12-09T17:42:16Z
+CI/CD Microservicios EFT dependabot/github_actions/aws-actions/configure-aws-credentials-6 pull_request failure    2026-12-09T17:42:13Z
+CI/CD Microservicios EFT dependabot/github_actions/actions/setup-python-7 pull_request failure    2026-12-09T17:42:05Z
+CI/CD Microservicios EFT dependabot/github_actions/actions/download-artifact-8 pull_request failure    2026-12-09T17:42:05Z
+CI/CD Microservicios EFT dependabot/github_actions/gitleaks/gitleaks-action-3 pull_request failure    2026-12-09T17:42:03Z
+github_actions in / for SonarSource/sonarqube-scan-action - Update #1774141641 main       dynamic      success    2026-12-09T17:41:28Z
+github_actions in / for aws-actions/configure-aws-credentials - Update #1774141563 main       dynamic      success    2026-12-09T17:41:26Z
+github_actions in / for actions/setup-python - Update #1774141309 main       dynamic      success    2026-12-09T17:41:21Z
+github_actions in / for actions/download-artifact - Update #1774141245 main       dynamic      success    2026-12-09T17:41:20Z
+github_actions in / for gitleaks/gitleaks-action - Update #1774141227 main       dynamic      success    2026-12-09T17:41:20Z
+
+== Jobs de la corrida 48391435885 (docs/pendientes-rubrica) ==
+Pruebas y cobertura (80%)                               success    https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48391435885/job/148616061266
+Pruebas unitarias dentro del contenedor                 success    https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48391435885/job/148616061792
+Seguridad (Snyk + Gitleaks)                             success    https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48391435885/job/148616062222
+Calidad (SonarCloud, Quality Gate)                      success    https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48391435885/job/148616285474
+Build, escaneo y publicación en Docker Hub              success    https://github.com/0dr4d3kdb/EFTIngDevOps/actions/runs/48391435885/job/148616761060
+
+Duracion total de la corrida: 2026-12-09T19:54:39Z -> 2026-12-09T19:56:18Z
+
+== Tags ==
+Sin tags publicados.
+
+== Pull Requests ==
+#10  open     docs: actualiza pendientes con la rubrica EFT
+#9   merged   docs: actualiza estado de cierre y evidencias
+#8   merged   fix(seguridad): corrige hallazgos de SonarCloud
+#7   merged   feat(catalog): agrega reporte de stock bajo
+#6   merged   fix(orders): valida tipo y rango del payload del catalogo
+#5   open     chore(deps): bump aws-actions/configure-aws-credentials from 4 to 6
+#4   open     chore(deps): bump SonarSource/sonarqube-scan-action from 6 to 8
+#3   open     chore(deps): bump actions/setup-python from 5 to 7
+#2   open     chore(deps): bump actions/download-artifact from 4 to 8
+#1   open     chore(deps): bump gitleaks/gitleaks-action from 2 to 3

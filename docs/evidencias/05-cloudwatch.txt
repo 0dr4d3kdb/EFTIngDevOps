@@ -1,42 +1,71 @@
+# Evidencia 05 - CloudWatch
+# Capturado: 2026-12-09 20:28:03 -03:00
+# Region: us-east-1 | Cluster: eft-cluster
+
+== Addons del cluster ==
 {
-    "name": "amazon-cloudwatch-observability",
-    "status": "ACTIVE",
-    "version": "v8.0.1-eksbuild.1",
-    "health": {
-        "issues": []
-    }
+    "addons": [
+        "amazon-cloudwatch-observability",
+        "coredns",
+        "kube-proxy",
+        "metrics-server",
+        "vpc-cni"
+    ]
 }
-[
-    "/aws/containerinsights/eft-cluster/application",
-    "/aws/containerinsights/eft-cluster/dataplane",
-    "/aws/containerinsights/eft-cluster/host",
-    "/aws/containerinsights/eft-cluster/performance"
-]
-[
-    {
-        "DashboardName": "EFT-eft-cluster",
-        "DashboardArn": "arn:aws:cloudwatch::590183680860:dashboard/EFT-eft-cluster",
-        "LastModified": "2026-12-09T02:01:30-03:00",
-        "Size": 1435
-    }
-]
-[
-    {
-        "time": "2026-12-09T02:03:00-03:00",
-        "cpu_avg": 4.559761924802495
-    },
-    {
-        "time": "2026-12-09T01:58:00-03:00",
-        "cpu_avg": 5.976925258744204
-    }
-]
-[
-    {
-        "time": "2026-12-09T02:03:00-03:00",
-        "mem_avg": 33.62782581962923
-    },
-    {
-        "time": "2026-12-09T01:58:00-03:00",
-        "mem_avg": 33.04307166526611
-    }
-]
+
+== Log groups ==
+----------------------------------------------------
+|                 DescribeLogGroups                |
++--------------------------------------------------+
+|  /aws/containerinsights/eft-cluster/application  |
+|  /aws/containerinsights/eft-cluster/dataplane    |
+|  /aws/containerinsights/eft-cluster/host         |
+|  /aws/containerinsights/eft-cluster/performance  |
++--------------------------------------------------+
+
+== Dashboard ==
+----------------------------------------------
+|               ListDashboards               |
++----------------------------+---------------+
+|         Modificado         |    Nombre     |
++----------------------------+---------------+
+|  2026-12-09T20:18:41-03:00 |  eft-cluster  |
++----------------------------+---------------+
+
+== Alarmas ==
+----------------------------------------------------------------------
+|                           DescribeAlarms                           |
++--------+------------------------+------------------------+---------+
+| Estado |        Metrica         |        Nombre          | Umbral  |
++--------+------------------------+------------------------+---------+
+|  OK    |  node_cpu_utilization  |  eft-cluster-cpu-alta  |  70.0   |
++--------+------------------------+------------------------+---------+
+
+Dashboard 'eft-cluster' sincronizado desde monitoring/cloudwatch-dashboard.json
+
+== Metricas de nodo (ultimas 3h) ==
+--- node_cpu_utilization ---
+----------------------------------------------------
+|                GetMetricStatistics               |
++----------------------------+---------------------+
+|            Fecha           |      Promedio       |
++----------------------------+---------------------+
+|  2026-12-09T20:08:00-03:00 |  5.527813543402237  |
+|  2026-12-09T20:13:00-03:00 |  4.836247058865348  |
+|  2026-12-09T20:18:00-03:00 |  5.602488525844001  |
+|  2026-12-09T20:23:00-03:00 |  4.87809631314569   |
++----------------------------+---------------------+
+--- node_memory_utilization ---
+-----------------------------------------------------
+|                GetMetricStatistics                |
++----------------------------+----------------------+
+|            Fecha           |      Promedio        |
++----------------------------+----------------------+
+|  2026-12-09T20:08:00-03:00 |  29.62561112178807   |
+|  2026-12-09T20:13:00-03:00 |  31.63415429575296   |
+|  2026-12-09T20:18:00-03:00 |  32.399460895055434  |
+|  2026-12-09T20:23:00-03:00 |  33.05545428683304   |
++----------------------------+----------------------+
+
+== Imagen del widget ==
+Generada: docs/evidencias/15-cloudwatch-cpu-memoria.png
