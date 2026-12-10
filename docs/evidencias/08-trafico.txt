@@ -1,0 +1,18 @@
+# Evidencia 08 - Trafico generado
+
+{
+  "base": "http://a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com",
+  "catalog": "http://a0ac5f9b11af54b79b2582e55ca2147f-1493963550.us-east-1.elb.amazonaws.com",
+  "duracion_segundos": 30.99,
+  "peticiones_totales": 844,
+  "req_por_segundo": 27.23,
+  "por_endpoint": {
+    "GET /products": 211,
+    "POST /orders": 211,
+    "GET /orders": 211,
+    "GET /products/p1/stock": 211
+  },
+  "por_codigo_http": {
+    "200": 844
+  }
+}
